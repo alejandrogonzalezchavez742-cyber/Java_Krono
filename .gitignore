@@ -16,6 +16,8 @@ nb-configuration.xml
 # Configuración local de Krono (contiene la contraseña de la BD)
 db-config.properties
 krono.properties
+# Cuenta de Gmail y contraseña de aplicación del resumen semanal
+correo.properties
 .krono/
 
 # Sistema operativo

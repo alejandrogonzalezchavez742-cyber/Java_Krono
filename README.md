@@ -48,6 +48,11 @@ Aplicación de escritorio personal que reúne en un solo lugar un **calendario i
   - a partir de las 9:00: cumpleaños del día, **cortes con el monto total a pagar** y fechas límite de pago.
 - Cada aviso se muestra una sola vez, aunque reinicies Krono. Si Krono estuvo cerrado, al abrirlo avisa las alarmas pendientes de hoy y de ayer.
 
+### Resumen semanal por correo
+- Cada **domingo a partir de las 9:00**, Krono te envía un correo con lo que viene hasta el domingo siguiente: juntas, tareas (las prioritarias con ★), cumpleaños, cortes y fechas límite de pago con sus montos. Las tareas completadas no aparecen.
+- Si Krono estuvo cerrado ese domingo, el correo se envía en cuanto lo abras durante la semana. Se envía una sola vez por semana, aunque reinicies Krono.
+- Es opcional y requiere configurar tu cuenta de Gmail: ver [Correo semanal](#5-correo-semanal-opcional).
+
 ### Modo claro y oscuro
 Se cambia con un clic desde la barra superior, y Krono recuerda tu elección.
 
@@ -117,6 +122,44 @@ java -jar target/Krono.jar
 
 El equipo donde se ejecute necesita Java 21 o superior instalado.
 
+### 5. Correo semanal (opcional)
+
+Krono envía el resumen de los domingos desde tu propia cuenta de Gmail. Gmail no acepta tu contraseña normal para esto: necesitas una **contraseña de aplicación**.
+
+1. Activa la **verificación en 2 pasos** en tu cuenta de Google: [myaccount.google.com/security](https://myaccount.google.com/security). Sin ella, Google no permite crear contraseñas de aplicación.
+2. Entra a [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords), escribe un nombre (por ejemplo `Krono`) y pulsa **Crear**. Copia los 16 caracteres que aparecen.
+   > Revisa arriba a la derecha que estés en la misma cuenta que vas a poner en `correo`. Una contraseña de aplicación solo funciona con la cuenta donde se creó; si no coinciden, Gmail responde `535 Username and Password not accepted`.
+3. Crea el archivo `%USERPROFILE%\.krono\correo.properties` (la misma carpeta de `db-config.properties`) con este contenido:
+
+   ```properties
+   # Resumen semanal de Krono por Gmail
+   activo=true
+   # Cuenta de Gmail que envía (la misma donde creaste la contraseña de aplicación)
+   correo=tu_correo@gmail.com
+   # A quién le llega el resumen (puede ser la misma cuenta)
+   destinatario=tu_correo@gmail.com
+   # Contraseña de aplicación de 16 caracteres (con o sin espacios), NO tu contraseña normal
+   password=abcd efgh ijkl mnop
+   ```
+
+4. Prueba el envío sin esperar al domingo:
+
+   ```bash
+   java -cp target/Krono.jar com.mycompany.krono.Launcher --enviar-resumen
+   ```
+
+   O, con el ejecutable instalado: `Krono.exe --enviar-resumen`. Si funciona, te llega el resumen de hoy al próximo domingo y cuenta como el correo de esta semana.
+
+5. Reinicia Krono (**Salir** desde la bandeja y vuelve a abrirlo) para que lea la configuración.
+
+Para desactivar el correo pon `activo=false` o borra el archivo. Sin ese archivo Krono funciona igual, solo que no envía correos.
+
+> La contraseña de aplicación se guarda en texto plano en ese archivo, dentro de tu carpeta de usuario. `correo.properties` está excluido del repositorio: **nunca escribas tu contraseña en el código**. Si alguna vez se expone, bórrala en [apppasswords](https://myaccount.google.com/apppasswords) y crea otra.
+
+### 6. Abrir Krono al iniciar Windows (opcional)
+
+Pulsa `Win + R`, escribe `shell:startup` y crea ahí un acceso directo a `Krono.exe` (o a `Krono.jar`). Si en el destino del acceso directo agregas el argumento `--minimizado`, Krono arranca minimizado en la barra de tareas.
+
 ## Estructura del proyecto
 
 Arquitectura MVC dentro del paquete `com.mycompany.krono`:
@@ -127,7 +170,7 @@ src/main/java/com/mycompany/krono/
 ├── model/        entidades: Evento, Cumpleanos, Tarjeta, Gasto, Contacto…
 ├── dao/          acceso a PostgreSQL con JDBC
 ├── db/           ConexionDB y DbConfig (db-config.properties)
-├── service/      calendario, periodos de tarjeta, alarmas, notificaciones y sonido
+├── service/      calendario, periodos de tarjeta, alarmas, notificaciones, sonido y correo semanal
 ├── controller/   controladores de las vistas FXML
 ├── ui/           celdas y componentes visuales; ui/form/ con los formularios
 ├── tray/         icono de la bandeja del sistema
@@ -152,6 +195,6 @@ Los temas separan responsabilidades: `light-theme.css` y `dark-theme.css` solo d
 
 ## Tecnologías
 
-Java 21 · JavaFX 21.0.9 (controls, fxml, media) · PostgreSQL JDBC 42.7.8 · Maven (maven-shade-plugin) · Java AWT `SystemTray`
+Java 21 · JavaFX 21.0.9 (controls, fxml, media) · PostgreSQL JDBC 42.7.8 · Jakarta Mail (Angus Mail 2.0.3) · Maven (maven-shade-plugin) · Java AWT `SystemTray`
 
 Los iconos de la interfaz provienen de [Material Icons](https://fonts.google.com/icons) (licencia Apache 2.0).

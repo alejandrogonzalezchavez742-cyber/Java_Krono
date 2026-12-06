@@ -58,6 +58,10 @@ public class App extends Application {
         if (!TrayManager.instalar(stage)) {
             stage.setOnCloseRequest(e -> salir());
         }
+        // Con --minimizado (acceso directo de Inicio de Windows) arranca en la barra de tareas
+        if (getParameters().getRaw().contains("--minimizado")) {
+            stage.setIconified(true);
+        }
         stage.show();
 
         alarmas = new AlarmaService(new NotificacionService());
