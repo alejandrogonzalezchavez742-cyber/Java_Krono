@@ -41,6 +41,7 @@ public class AlarmaService {
     private final GastoDAO gastoDAO = new GastoDAO();
     private final NotificacionService notificaciones;
     private final ResumenSemanalService resumenSemanal = new ResumenSemanalService();
+    private final CumpleanosCorreoService cumpleanosCorreo = new CumpleanosCorreoService();
 
     private ScheduledExecutorService ejecutor;
 
@@ -77,6 +78,8 @@ public class AlarmaService {
         }
         // Resumen de los domingos por correo (maneja sus propios errores y reintentos)
         resumenSemanal.revisar(LocalDateTime.now());
+        // Correo el mismo día de cada cumpleaños
+        cumpleanosCorreo.revisar(LocalDateTime.now());
     }
 
     /** Devuelve los avisos que tocan ahora y los marca como avisados. */

@@ -51,6 +51,7 @@ Aplicación de escritorio personal que reúne en un solo lugar un **calendario i
 ### Resumen semanal por correo
 - Cada **domingo a partir de las 9:00**, Krono te envía un correo con lo que viene hasta el domingo siguiente: juntas, tareas (las prioritarias con ★), cumpleaños, cortes y fechas límite de pago con sus montos. Las tareas completadas no aparecen.
 - Si Krono estuvo cerrado ese domingo, el correo se envía en cuanto lo abras durante la semana. Se envía una sola vez por semana, aunque reinicies Krono.
+- Además, el **mismo día de cada cumpleaños**, a partir de las 9:00, llega un correo con el nombre y la edad que cumple. Si hay varios ese día, van juntos en un solo correo. Solo se envía si Krono está abierto ese día.
 - Es opcional y requiere configurar tu cuenta de Gmail: ver [Correo semanal](#5-correo-semanal-opcional).
 
 ### Modo claro y oscuro
@@ -124,7 +125,7 @@ El equipo donde se ejecute necesita Java 21 o superior instalado.
 
 ### 5. Correo semanal (opcional)
 
-Krono envía el resumen de los domingos desde tu propia cuenta de Gmail. Gmail no acepta tu contraseña normal para esto: necesitas una **contraseña de aplicación**.
+Krono envía el resumen de los domingos y los correos de cumpleaños desde tu propia cuenta de Gmail. Gmail no acepta tu contraseña normal para esto: necesitas una **contraseña de aplicación**.
 
 1. Activa la **verificación en 2 pasos** en tu cuenta de Google: [myaccount.google.com/security](https://myaccount.google.com/security). Sin ella, Google no permite crear contraseñas de aplicación.
 2. Entra a [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords), escribe un nombre (por ejemplo `Krono`) y pulsa **Crear**. Copia los 16 caracteres que aparecen.
