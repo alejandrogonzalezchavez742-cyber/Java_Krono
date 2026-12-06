@@ -40,6 +40,7 @@ public class AlarmaService {
     private final TarjetaDAO tarjetaDAO = new TarjetaDAO();
     private final GastoDAO gastoDAO = new GastoDAO();
     private final NotificacionService notificaciones;
+    private final ResumenSemanalService resumenSemanal = new ResumenSemanalService();
 
     private ScheduledExecutorService ejecutor;
 
@@ -74,6 +75,8 @@ public class AlarmaService {
             System.err.println("[Krono] Revisión de alarmas fallida (se reintenta en "
                     + INTERVALO_SEGUNDOS + " s): " + e.getMessage());
         }
+        // Resumen de los domingos por correo (maneja sus propios errores y reintentos)
+        resumenSemanal.revisar(LocalDateTime.now());
     }
 
     /** Devuelve los avisos que tocan ahora y los marca como avisados. */

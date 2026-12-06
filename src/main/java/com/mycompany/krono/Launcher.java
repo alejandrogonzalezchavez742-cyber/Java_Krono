@@ -13,6 +13,17 @@ public final class Launcher {
     }
 
     public static void main(String[] args) {
+        // Prueba manual del correo semanal, sin abrir la ventana: Krono.exe --enviar-resumen
+        if (java.util.Arrays.asList(args).contains("--enviar-resumen")) {
+            try {
+                new com.mycompany.krono.service.ResumenSemanalService().enviarAhora();
+                System.out.println("[Krono] Resumen semanal enviado.");
+                System.exit(0);
+            } catch (Exception e) {
+                System.err.println("[Krono] No se pudo enviar el resumen: " + e);
+                System.exit(1);
+            }
+        }
         App.main(args);
     }
 }
